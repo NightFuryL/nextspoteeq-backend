@@ -15,4 +15,8 @@
     <ProjectReference Include="..\NextSpoteeq.Shared\NextSpoteeq.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\" />
+  </ItemGroup>
+
 </Project>
