@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NextSpoteeq.Data/NextSpoteeq.Data.csproj" />
+  <Project Path="NextSpoteeq.Server/NextSpoteeq.Server.csproj" />
+  <Project Path="NextSpoteeq.Shared/NextSpoteeq.Shared.csproj" />
+  <Project Path="NextSpoteeq.Tests/NextSpoteeq.Tests.csproj" />
+</Solution>
