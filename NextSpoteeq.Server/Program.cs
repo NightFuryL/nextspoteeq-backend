@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using NextSpoteeq.Data;
+
 namespace NextSpoteeq.Server
 {
     public class Program
@@ -7,15 +10,16 @@ namespace NextSpoteeq.Server
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddControllers();
-            // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.AddDbContext<NextSpoteeqDbContext>(options =>
+                options.UseNpgsql(
+                    builder.Configuration.GetConnectionString("NextSpoteeq")
+                    ?? throw new InvalidOperationException(
+                        "Connection string 'NextSpoteeq' is not configured.")));
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
@@ -24,7 +28,6 @@ namespace NextSpoteeq.Server
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

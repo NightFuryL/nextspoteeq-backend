@@ -166,3 +166,8 @@ flowchart TD
    dotnet run --project NextSpoteeq.Server
    ```
    Після запуску документація **Swagger UI** буде доступна за адресою `https://localhost:<port>/swagger/index.html`.
+
+
+
+
+
