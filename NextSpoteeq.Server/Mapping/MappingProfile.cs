@@ -1,5 +1,8 @@
 using AutoMapper;
 using NextSpoteeq.Data.Entities;
+using NextSpoteeq.Server.Features.Auth.Command.Login;
+using NextSpoteeq.Server.Features.Auth.Command.Register;
+using NextSpoteeq.Shared.DTOs.Auth;
 using NextSpoteeq.Shared.DTOs.Genre;
 using NextSpoteeq.Shared.DTOs.Home;
 
@@ -20,5 +23,21 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.GenreName, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
             .ForMember(dest => dest.ArtistNames, opt => opt.MapFrom(src => src.TrackArtists.Select(ta => ta.Artist.Name).ToList()))
             .ForMember(dest => dest.LikesCount, opt => opt.MapFrom(src => src.LikedTracks.Count));
+
+        CreateMap<RegisterRequest, RegisterCommand>();
+
+        CreateMap<LoginRequest, LoginCommand>();
+
+        CreateMap<RegisterCommand, User>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.Username, opt => opt.MapFrom(src => src.Username.Trim()))
+            .ForMember(dest => dest.Email, opt => opt.MapFrom(src => src.Email.Trim().ToLowerInvariant()))
+            .ForMember(dest => dest.PasswordHash, opt => opt.Ignore())
+            .ForMember(dest => dest.Theme, opt => opt.MapFrom(_ => "dark"))
+            .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(_ => DateTimeOffset.UtcNow))
+            .ForMember(dest => dest.Playlists, opt => opt.Ignore())
+            .ForMember(dest => dest.LikedTracks, opt => opt.Ignore());
+
+        CreateMap<User, UserProfileDto>();
     }
 }
