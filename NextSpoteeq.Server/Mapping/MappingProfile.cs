@@ -5,6 +5,7 @@ using NextSpoteeq.Server.Features.Auth.Command.Register;
 using NextSpoteeq.Shared.DTOs.Auth;
 using NextSpoteeq.Shared.DTOs.Genre;
 using NextSpoteeq.Shared.DTOs.Home;
+using NextSpoteeq.Shared.DTOs.Search;
 
 namespace NextSpoteeq.Server.Mapping;
 
@@ -39,5 +40,16 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.LikedTracks, opt => opt.Ignore());
 
         CreateMap<User, UserProfileDto>();
+
+        CreateMap<Track, TrackSearchDto>()
+            .ForMember(dest => dest.AlbumTitle, opt => opt.MapFrom(src => src.Album != null ? src.Album.Title : null))
+            .ForMember(dest => dest.CoverUrl, opt => opt.MapFrom(src => src.Album != null ? src.Album.CoverUrl : null))
+            .ForMember(dest => dest.GenreName, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
+            .ForMember(dest => dest.ArtistNames, opt => opt.MapFrom(src => src.TrackArtists.Select(ta => ta.Artist.Name).ToList()));
+
+        CreateMap<Artist, ArtistSearchDto>();
+
+        CreateMap<Album, AlbumSearchDto>()
+            .ForMember(dest => dest.ArtistName, opt => opt.MapFrom(src => src.Artist.Name));
     }
 }
