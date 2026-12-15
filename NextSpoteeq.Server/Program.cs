@@ -1,4 +1,3 @@
-using System.Text;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -13,8 +12,10 @@ using NextSpoteeq.Server.Features.Common.Exceptions;
 using NextSpoteeq.Server.Features.Common.Options;
 using NextSpoteeq.Server.Mapping;
 using NextSpoteeq.Server.Services;
+using NextSpoteeq.Server.Services.Audio;
 using NextSpoteeq.Shared.Common;
 using Serilog;
+using System.Text;
 
 namespace NextSpoteeq.Server;
 
@@ -67,6 +68,18 @@ public class Program
 
         builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
         builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        builder.Services.AddScoped<IAudioStorageService, LocalAudioStorageService>();
+
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy("AllowFrontend", policy =>
+            {
+                policy.AllowAnyOrigin()
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .WithExposedHeaders("Accept-Ranges", "Content-Range", "Content-Length");
+            });
+        });
 
         builder.Services.AddAutoMapper(cfg =>
         {
@@ -75,6 +88,8 @@ public class Program
 
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         builder.Services.AddValidatorsFromAssembly(typeof(PaginationQuery).Assembly);
+        
+        builder.Services.AddScoped<IAudioStorageService, LocalAudioStorageService>();
 
         builder.Services.AddMediatR(cfg =>
         {
@@ -127,6 +142,7 @@ public class Program
         }
 
         app.UseHttpsRedirection();
+        app.UseCors("AllowFrontend");
         app.UseStaticFiles();
 
         app.UseAuthentication();
