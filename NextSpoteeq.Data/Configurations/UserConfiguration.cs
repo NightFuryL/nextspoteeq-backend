@@ -18,6 +18,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.Email).HasColumnName("email").HasMaxLength(255).IsRequired();
         builder.Property(user => user.PasswordHash).HasColumnName("password_hash").HasMaxLength(255).IsRequired();
         builder.Property(user => user.Theme).HasColumnName("theme").HasMaxLength(5).HasDefaultValue("dark");
+        builder.Property(user => user.Volume).HasColumnName("volume").HasDefaultValue(75);
         builder.Property(user => user.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
 
         builder.HasIndex(user => user.Username).IsUnique();
