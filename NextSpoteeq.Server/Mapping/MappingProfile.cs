@@ -3,6 +3,7 @@ using NextSpoteeq.Data.Entities;
 using NextSpoteeq.Server.Features.Auth.Command.Login;
 using NextSpoteeq.Server.Features.Auth.Command.Register;
 using NextSpoteeq.Shared.DTOs.Auth;
+using NextSpoteeq.Shared.DTOs.Catalog;
 using NextSpoteeq.Shared.DTOs.Genre;
 using NextSpoteeq.Shared.DTOs.Home;
 using NextSpoteeq.Shared.DTOs.Search;
@@ -52,6 +53,24 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.CoverUrl, opt => opt.MapFrom(src => src.Album != null ? src.Album.CoverUrl : null))
             .ForMember(dest => dest.GenreName, opt => opt.MapFrom(src => src.Genre != null ? src.Genre.Name : null))
             .ForMember(dest => dest.ArtistNames, opt => opt.MapFrom(src => src.TrackArtists.Select(ta => ta.Artist.Name).ToList()));
+
+        CreateMap<TrackArtist, TrackArtistCatalogDto>()
+            .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.ArtistId))
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Artist.Name));
+
+        CreateMap<Track, TrackCatalogDto>()
+            .ForMember(dest => dest.AlbumTitle, opt => opt.MapFrom(src => src.Album != null ? src.Album.Title : null))
+            .ForMember(dest => dest.CoverUrl, opt => opt.MapFrom(src => src.Album != null ? src.Album.CoverUrl : null))
+            .ForMember(
+                dest => dest.Artists,
+                opt => opt.MapFrom(src => src.TrackArtists
+                    .OrderBy(trackArtist => trackArtist.Artist.Name)
+                    .ThenBy(trackArtist => trackArtist.ArtistId)));
+
+        CreateMap<Album, AlbumCatalogDto>()
+            .ForMember(dest => dest.ArtistName, opt => opt.MapFrom(src => src.Artist.Name));
+
+        CreateMap<Artist, ArtistCatalogDto>();
 
         CreateMap<Artist, ArtistSearchDto>();
 

@@ -1,5 +1,23 @@
 @NextSpoteeq.Server_HostAddress = http://localhost:5156
 
+### Get catalog tracks
+GET {{NextSpoteeq.Server_HostAddress}}/api/tracks
+Accept: application/json
+
+###
+
+### Get catalog albums
+GET {{NextSpoteeq.Server_HostAddress}}/api/albums
+Accept: application/json
+
+###
+
+### Get catalog artists
+GET {{NextSpoteeq.Server_HostAddress}}/api/artists
+Accept: application/json
+
+###
+
 GET {{NextSpoteeq.Server_HostAddress}}/weatherforecast/
 Accept: application/json
 
