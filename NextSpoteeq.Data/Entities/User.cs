@@ -7,6 +7,7 @@ public sealed class User
     public string Email { get; set; } = string.Empty;
     public string PasswordHash { get; set; } = string.Empty;
     public string Theme { get; set; } = "dark";
+    public int Volume { get; set; } = 75;
     public DateTimeOffset CreatedAt { get; set; }
 
     public ICollection<Playlist> Playlists { get; } = new List<Playlist>();

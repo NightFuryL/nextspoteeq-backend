@@ -17,7 +17,7 @@ namespace NextSpoteeq.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.0")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -199,8 +199,8 @@ namespace NextSpoteeq.Data.Migrations
                         .HasDatabaseName("playlist_tracks_track_id_idx");
 
                     b.HasIndex("PlaylistId", "Position")
-                        .HasDatabaseName("playlist_tracks_playlist_id_position_key")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("playlist_tracks_playlist_id_position_key");
 
                     b.ToTable("playlist_tracks", null, t =>
                         {
@@ -414,6 +414,12 @@ namespace NextSpoteeq.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)")
                         .HasColumnName("username");
+
+                    b.Property<int>("Volume")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(75)
+                        .HasColumnName("volume");
 
                     b.HasKey("Id");
 
