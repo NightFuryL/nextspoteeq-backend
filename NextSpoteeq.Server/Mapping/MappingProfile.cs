@@ -7,6 +7,7 @@ using NextSpoteeq.Shared.DTOs.Genre;
 using NextSpoteeq.Shared.DTOs.Home;
 using NextSpoteeq.Shared.DTOs.Search;
 using NextSpoteeq.Shared.DTOs.UserSettings;
+using NextSpoteeq.Shared.DTOs.Podcast;
 
 namespace NextSpoteeq.Server.Mapping;
 
@@ -57,5 +58,17 @@ public class MappingProfile : Profile
 
         CreateMap<Album, AlbumSearchDto>()
             .ForMember(dest => dest.ArtistName, opt => opt.MapFrom(src => src.Artist.Name));
+
+        CreateMap<Podcast, PodcastDto>()
+            .ForMember(dest => dest.EpisodesCount, opt => opt.MapFrom(src => src.Episodes.Count));
+
+        CreateMap<PodcastEpisode, PodcastEpisodeDto>();
+
+        CreateMap<Podcast, PodcastDetailsDto>()
+            .ForMember(
+                dest => dest.Episodes,
+                opt => opt.MapFrom(src => src.Episodes
+                    .OrderByDescending(e => e.PublishedAt)
+                    .ThenByDescending(e => e.Id)));
     }
 }
