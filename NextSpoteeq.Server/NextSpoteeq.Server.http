@@ -1,6 +1,37 @@
 @NextSpoteeq.Server_HostAddress = http://localhost:5156
 @accessToken =
 
+### Create playlist
+POST {{NextSpoteeq.Server_HostAddress}}/api/playlists
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "My playlist",
+  "isPublic": false
+}
+
+###
+
+### Update playlist
+PUT {{NextSpoteeq.Server_HostAddress}}/api/playlists/1
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "title": "Updated playlist",
+  "isPublic": true
+}
+
+###
+
+### Delete playlist
+DELETE {{NextSpoteeq.Server_HostAddress}}/api/playlists/1
+Authorization: Bearer {{accessToken}}
+
+###
+@accessToken =
+
 ### Add track to favorites
 POST {{NextSpoteeq.Server_HostAddress}}/api/favorites/1
 Authorization: Bearer {{accessToken}}
